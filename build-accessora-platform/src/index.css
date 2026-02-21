@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1E3A8A;
+  --color-primary-light: #2563EB;
+  --color-primary-dark: #1E2D5B;
+  --color-secondary: #F97316;
+  --color-secondary-light: #FB923C;
+  --color-accent: #14B8A6;
+  --color-accent-light: #2DD4BF;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-error: #F43F5E;
+  --color-surface: #FAFAFA;
+  --color-surface-dark: #0F172A;
+  --color-surface-card: #FFFFFF;
+  --color-surface-card-dark: #1E293B;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-muted: #94A3B8;
+  --color-border: #E2E8F0;
+  --color-border-dark: #334155;
+  --font-family-display: 'Atkinson Hyperlegible', 'Noto Sans', system-ui, sans-serif;
+  --font-family-body: 'Atkinson Hyperlegible', 'Noto Sans', system-ui, sans-serif;
+  --font-family-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+}
+
+* {
+  font-family: var(--font-family-body);
+  letter-spacing: 0.3px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Focus indicators - 3px minimum for AAA */
+*:focus-visible {
+  outline: 3px solid var(--color-secondary) !important;
+  outline-offset: 2px !important;
+  border-radius: 4px;
+}
+
+/* High contrast mode overrides */
+.high-contrast {
+  --color-primary: #0A1E5C;
+  --color-text-primary: #000000;
+  --color-text-secondary: #1A1A1A;
+  --color-border: #000000;
+  --color-surface: #FFFFFF;
+  --color-surface-card: #FFFFFF;
+}
+
+.high-contrast * {
+  border-color: #000 !important;
+}
+
+/* Dark mode */
+.dark-mode {
+  --color-surface: #0F172A;
+  --color-surface-card: #1E293B;
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #CBD5E1;
+  --color-text-muted: #64748B;
+  --color-border: #334155;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Custom scrollbar for accessibility */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-text-muted);
+  border-radius: 6px;
+  border: 3px solid var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
+}
+
+/* Ensure minimum touch targets */
+button, a, [role="button"], input, select, textarea {
+  min-height: 44px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.sos-pulse::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: rgba(244, 63, 94, 0.3);
+  animation: pulse-ring 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Progress bar */
+.progress-ring {
+  transition: stroke-dashoffset 0.5s ease;
+}
